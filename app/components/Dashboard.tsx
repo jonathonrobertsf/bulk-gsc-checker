@@ -25,6 +25,7 @@ import IndexDropMonitor from "./tools/IndexDropMonitor";
 import CanonicalChecker from "./tools/CanonicalChecker";
 import PropertyComparison from "./tools/PropertyComparison";
 import BacklinkIndexer from "./tools/BacklinkIndexer";
+import BacklinkChecker from "./tools/BacklinkChecker";
 
 const TOOLS = [
   {
@@ -97,6 +98,13 @@ const TOOLS = [
     description: "Submit external backlinks for indexing",
     component: BacklinkIndexer,
   },
+  {
+    id: "backlink-check",
+    label: "Backlink Checker",
+    icon: Link2,
+    description: "Check if external backlinks are indexed",
+    component: BacklinkChecker,
+  },
 ];
 
 export default function Dashboard() {
@@ -153,7 +161,7 @@ export default function Dashboard() {
           </div>
 
           {/* Shared site selector - only show for GSC-dependent tools */}
-          {activeId !== "backlinks" && <SiteSelector />}
+          {activeId !== "backlinks" && activeId !== "backlink-check" && <SiteSelector />}
 
           {/* Active tool */}
           <ActiveComponent />
