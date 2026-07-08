@@ -11,6 +11,7 @@ import {
   Link,
   GitCompare,
   KeyRound,
+  Link2,
 } from "lucide-react";
 import { SiteProvider } from "./SiteContext";
 import SiteSelector from "./SiteSelector";
@@ -23,6 +24,7 @@ import PositionTracking from "./tools/PositionTracking";
 import IndexDropMonitor from "./tools/IndexDropMonitor";
 import CanonicalChecker from "./tools/CanonicalChecker";
 import PropertyComparison from "./tools/PropertyComparison";
+import BacklinkIndexer from "./tools/BacklinkIndexer";
 
 const TOOLS = [
   {
@@ -88,6 +90,13 @@ const TOOLS = [
     description: "Compare all your GSC properties",
     component: PropertyComparison,
   },
+  {
+    id: "backlinks",
+    label: "Backlink Indexer",
+    icon: Link2,
+    description: "Submit external backlinks for indexing",
+    component: BacklinkIndexer,
+  },
 ];
 
 export default function Dashboard() {
@@ -143,8 +152,8 @@ export default function Dashboard() {
             <p className="text-sm text-gray-500 mt-0.5">{active.description}</p>
           </div>
 
-          {/* Shared site selector */}
-          <SiteSelector />
+          {/* Shared site selector - only show for GSC-dependent tools */}
+          {activeId !== "backlinks" && <SiteSelector />}
 
           {/* Active tool */}
           <ActiveComponent />

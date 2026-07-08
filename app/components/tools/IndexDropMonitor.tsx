@@ -33,7 +33,10 @@ export default function IndexDropMonitor() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (selectedSite) setMonitored(loadStored(selectedSite));
+    if (selectedSite) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setMonitored(() => loadStored(selectedSite));
+    }
   }, [selectedSite]);
 
   const addUrls = () => {
